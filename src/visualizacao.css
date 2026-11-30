@@ -1,0 +1,223 @@
+/* ---------- Cabeçalho e informações ---------- */
+
+.vis-resumo{
+    color: #475569;
+    margin-bottom: 16px;
+}
+
+.vis-detalhes{
+    padding: 14px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #0f172a;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.vis-aviso{
+    padding: 12px;
+    border-left: 4px solid #b45309;
+    background: #fffbeb;
+    color: #78350f;
+}
+
+.vis-erro{
+    padding: 12px;
+    border-left: 4px solid #b91c1c;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+/* ---------- Legenda ---------- */
+
+.vis-legenda{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.vis-legenda span{
+    padding: 8px 12px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+/* ---------- Registros e campos ---------- */
+
+.vis-grupo{
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid #94a3b8;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.vis-grupo h3{
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.vis-campo{
+    margin: 10px 0;
+    padding: 12px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+}
+
+.vis-campo h4{
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.vis-excluido{
+    border: 2px dashed #64748b;
+}
+
+/* Destaca o campo ao selecionar um dos seus bytes */
+.vis-campo.vis-selecionado{
+    border-color: #0f172a;
+}
+
+/* ---------- Cores dos campos ---------- */
+
+.vis-cabecalho{
+    background: #dbeafe;
+}
+
+.vis-lapide{
+    background: #fee2e2;
+}
+
+.vis-tamanho{
+    background: #fef3c7;
+}
+
+.vis-dados{
+    background: #dcfce7;
+}
+
+.vis-livre{
+    background: #e2e8f0;
+}
+
+/* Cores dos campos que serão descritos pela pessoa 1 */
+.vis-campo-0{
+    background: #dcfce7;
+}
+
+.vis-campo-1{
+    background: #ede9fe;
+}
+
+.vis-campo-2{
+    background: #ffedd5;
+}
+
+.vis-campo-3{
+    background: #cffafe;
+}
+
+/* ---------- Grade de bytes ---------- */
+
+.vis-bytes{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vis-byte{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    width: 64px;
+    min-height: 82px;
+    padding: 8px 4px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: monospace;
+    cursor: pointer;
+}
+
+.vis-byte strong{
+    font-size: 18px;
+}
+
+.vis-posicao{
+    color: #475569;
+    font-size: 12px;
+}
+
+.vis-acesso{
+    min-height: 16px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.vis-byte:hover{
+    background: #f1f5f9;
+}
+
+.vis-byte:focus-visible{
+    outline: 3px solid #0f172a;
+    outline-offset: 3px;
+}
+
+/* ---------- Leituras e escritas ---------- */
+
+/* A marca L ou E também identifica o acesso sem depender da cor */
+.vis-byte.vis-lido{
+    border-bottom: 4px solid #1d4ed8;
+}
+
+.vis-byte.vis-escrito{
+    border-top: 4px solid #c2410c;
+}
+
+/* ---------- Histórico da operação ---------- */
+
+.vis-lista-acessos{
+    margin: 20px 0;
+    padding: 14px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.vis-lista-acessos summary{
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.vis-lista-acessos li{
+    margin: 6px 0;
+}
+
+/* ---------- Ajustes para telas pequenas ---------- */
+
+@media (max-width: 600px){
+    .vis-grupo{
+        padding: 10px;
+    }
+
+    .vis-campo{
+        padding: 8px;
+    }
+
+    .vis-bytes{
+        gap: 6px;
+    }
+
+    .vis-byte{
+        width: 54px;
+    }
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstração da visualização</title>
+    <link rel="stylesheet" href="visualizacao.css">
+
+    <style>
+        /* ---------- Página de demonstração ---------- */
+
+        body{
+            margin: 0;
+            padding: 24px;
+            background: #f1f5f9;
+            color: #0f172a;
+            font-family: Arial, sans-serif;
+        }
+
+        main{
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .demo-acoes{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .demo-acoes button{
+            padding: 10px 14px;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            background: #ffffff;
+            color: #0f172a;
+            cursor: pointer;
+        }
+
+        .demo-acoes button:hover{
+            background: #dbeafe;
+        }
+
+        .demo-acoes button:focus-visible{
+            outline: 3px solid #1d4ed8;
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Visualização de bytes — demonstração</h1>
+
+        <p>
+            Exemplos independentes para conferir a visualização.
+            Nenhum dado é salvo ou alterado no sistema.
+        </p>
+
+        <p>
+            Cada bloco mostra a posição em cima, o valor decimal no centro
+            e o tipo de acesso embaixo. Clique em um byte para ver os detalhes.
+        </p>
+
+        <div class="demo-acoes">
+            <button type="button" onclick="mostrarVazio()">Arquivo vazio</button>
+            <button type="button" onclick="mostrarInclusao()">Exemplo de inclusão</button>
+            <button type="button" onclick="mostrarConsulta()">Exemplo de consulta</button>
+            <button type="button" onclick="mostrarAlteracao()">Exemplo de alteração</button>
+            <button type="button" onclick="mostrarExclusao()">Exemplo de exclusão</button>
+            <button type="button" onclick="mostrarCampos()">Campos de exemplo</button>
+            <button type="button" onclick="mostrarMovimentacao()">Registro movido</button>
+        </div>
+
+        <div id="visualizacao"></div>
+    </main>
+
+    <script src="visualizacao.js"></script>
+
+    <script>
+        // ---------- Vetores de demonstração ----------
+
+        // Cabeçalho: último ID = 0 e primeiro espaço livre = -1
+        const arquivoVazio = new Uint8Array([
+            0, 0, 0, 0,
+            255, 255, 255, 255, 255, 255, 255, 255
+        ]);
+
+        // Registro ativo na posição 12, com 8 bytes de dados
+        // Dados fictícios: ID = 1 e quantidade = 10
+        const arquivoAtivo = new Uint8Array([
+            0, 0, 0, 1,
+            255, 255, 255, 255, 255, 255, 255, 255,
+            0,
+            0, 8,
+            0, 0, 0, 1,
+            0, 0, 0, 10
+        ]);
+
+        const visualizacao = new Visualizacao("#visualizacao");
+
+        // ---------- Exemplos de operações ----------
+
+        function exibir(bytes, resultado, titulo){
+            visualizacao.definirDescritor(null);
+            visualizacao.atualizar(bytes, resultado, titulo);
+        }
+
+                function mostrarMovimentacao(){
+            // Mantém o espaço antigo e acrescenta um registro maior no fim
+            const movido = new Uint8Array(38);
+            movido.set(arquivoAtivo);
+
+            // O registro antigo passa a ser o primeiro espaço livre
+            movido.fill(0, 4, 12);
+            movido[11] = 12;
+            movido[12] = 1;
+            movido.fill(255, 15, 23);
+
+            // Novo registro na posição 23, com 12 bytes de dados fictícios
+            movido.set([
+                0,
+                0, 12,
+                0, 0, 0, 1,
+                0, 0, 0, 20,
+                0, 0, 0, 30
+            ], 23);
+
+            exibir(movido, {
+                sucesso: true,
+                movido: true,
+                posicaoAnterior: 12,
+                posicao: 23,
+                acessos: [
+                    { tipo: "leitura", inicio: 12, tamanho: 11 },
+                    { tipo: "escrita", inicio: 12, tamanho: 1 },
+                    { tipo: "escrita", inicio: 15, tamanho: 8 },
+                    { tipo: "leitura", inicio: 4, tamanho: 8 },
+                    { tipo: "escrita", inicio: 15, tamanho: 8 },
+                    { tipo: "escrita", inicio: 4, tamanho: 8 },
+                    { tipo: "leitura", inicio: 4, tamanho: 8 },
+                    { tipo: "leitura", inicio: 13, tamanho: 10 },
+                    { tipo: "escrita", inicio: 23, tamanho: 15 }
+                ]
+            }, "Exemplo de registro movido");
+        }
+
+        function mostrarVazio(){
+            exibir(arquivoVazio, {}, "Arquivo vazio");
+        }
+
+        function mostrarInclusao(){
+            exibir(arquivoAtivo, {
+                sucesso: true,
+                acessos: [
+                    { tipo: "leitura", inicio: 0, tamanho: 4 },
+                    { tipo: "leitura", inicio: 4, tamanho: 8 },
+                    { tipo: "escrita", inicio: 12, tamanho: 11 },
+                    { tipo: "escrita", inicio: 0, tamanho: 4 }
+                ]
+            }, "Exemplo de inclusão");
+        }
+
+        function mostrarConsulta(){
+            exibir(arquivoAtivo, {
+                sucesso: true,
+                acessos: [
+                    { tipo: "leitura", inicio: 12, tamanho: 11 }
+                ]
+            }, "Exemplo de consulta");
+        }
+
+        function mostrarAlteracao(){
+            const alterado = arquivoAtivo.slice();
+
+            // Altera a quantidade fictícia de 10 para 20
+            alterado[22] = 20;
+
+            exibir(alterado, {
+                sucesso: true,
+                movido: false,
+                acessos: [
+                    { tipo: "leitura", inicio: 12, tamanho: 11 },
+                    { tipo: "escrita", inicio: 15, tamanho: 8 }
+                ]
+            }, "Exemplo de alteração");
+        }
+
+        function mostrarExclusao(){
+            const excluido = arquivoAtivo.slice();
+
+            // O cabeçalho passa a apontar para o registro na posição 12
+            excluido.fill(0, 4, 12);
+            excluido[11] = 12;
+
+            // Marca a lápide e guarda -1 como próximo espaço livre
+            excluido[12] = 1;
+            excluido.fill(255, 15, 23);
+
+            exibir(excluido, {
+                sucesso: true,
+                acessos: [
+                    { tipo: "leitura", inicio: 12, tamanho: 11 },
+                    { tipo: "escrita", inicio: 12, tamanho: 1 },
+                    { tipo: "escrita", inicio: 15, tamanho: 8 },
+                    { tipo: "leitura", inicio: 4, tamanho: 8 },
+                    { tipo: "escrita", inicio: 15, tamanho: 8 },
+                    { tipo: "escrita", inicio: 4, tamanho: 8 }
+                ]
+            }, "Exemplo de exclusão");
+        }
+
+        // ---------- Integração futura com os campos do produto ----------
+
+        function descreverCamposExemplo(dados){
+            // Formato fictício, apenas para conferir a conexão da visualização
+            const leitura = new DataView(
+                dados.buffer, dados.byteOffset, dados.byteLength
+            );
+
+            return [
+                {
+                    nome: "ID de exemplo",
+                    inicio: 0,
+                    tamanho: 4,
+                    valor: leitura.getUint32(0, false)
+                },
+                {
+                    nome: "Quantidade de exemplo",
+                    inicio: 4,
+                    tamanho: 4,
+                    valor: leitura.getUint32(4, false)
+                }
+            ];
+        }
+
+        function mostrarCampos(){
+            visualizacao.definirDescritor(descreverCamposExemplo);
+            visualizacao.atualizar(
+                arquivoAtivo, {}, "Campos fictícios — integração de exemplo"
+            );
+        }
+
+        mostrarVazio();
+    </script>
+</body>
+</html>

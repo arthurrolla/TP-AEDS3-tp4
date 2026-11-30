@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste integrado da visualização</title>
+    <link rel="stylesheet" href="visualizacao.css">
+
+    <style>
+        /* ---------- Página de teste ---------- */
+
+        body{
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 16px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .teste-acoes{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        button, input{
+            padding: 8px;
+        }
+
+        #mensagem{
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Teste integrado da visualização</h1>
+
+    <p>
+        Esta página usa o CRUD real com dados de teste.
+        Os bytes são salvos em uma chave separada no LocalStorage.
+    </p>
+
+    <label for="idProduto">ID para consultar, alterar ou excluir:</label>
+    <input id="idProduto" type="number" min="1" step="1" value="1">
+
+    <div class="teste-acoes">
+        <button type="button" onclick="incluir()">Incluir caderno</button>
+        <button type="button" onclick="consultar()">Consultar ID</button>
+        <button type="button" onclick="encurtar()">Encurtar nome</button>
+        <button type="button" onclick="ampliar()">Aumentar descrição</button>
+        <button type="button" onclick="excluir()">Excluir ID</button>
+        <button type="button" onclick="listar()">Listar ativos</button>
+    </div>
+
+    <p id="mensagem" role="status"></p>
+    <div id="visualizacao"></div>
+
+    <!-- Dependências carregadas antes das classes que as utilizam -->
+    <script src="conversoes/ByteStream.js"></script>
+    <script src="conversoes.js"></script>
+    <script src="produto.js"></script>
+    <script src="armazenamento.js"></script>
+    <script src="arquivoProdutos.js"></script>
+    <script src="visualizacao.js"></script>
+    <script src="integracaoVisualizacao.js"></script>
+
+    <script>
+        // ---------- Inicialização ----------
+
+        const mensagem = document.querySelector("#mensagem");
+        const entradaId = document.querySelector("#idProduto");
+
+        let arquivo;
+        let visualizacao;
+
+        try{
+            // Mantém os dados deste teste separados dos dados da aplicação
+            Armazenamento.CHAVE = "tp4-teste-integracao-visualizacao-v1";
+
+            arquivo = new ArquivoProdutos();
+
+            visualizacao = new Visualizacao(
+                "#visualizacao",
+                descreverCamposProduto
+            );
+
+            visualizacao.atualizar(
+                arquivo.bytes, {}, "Arquivo recuperado"
+            );
+        } catch(erro){
+            mensagem.textContent = "Erro ao iniciar: " + erro.message;
+            document.querySelectorAll(".teste-acoes button")
+                .forEach(botao => botao.disabled = true);
+        }
+
+        // ---------- Execução das operações ----------
+
+        function executar(titulo, operacao){
+            try{
+                const resultado = operacao();
+
+                visualizacao.atualizar(
+                    arquivo.bytes, resultado, titulo
+                );
+
+                mensagem.textContent = resultado.sucesso
+                    ? titulo + ": operação concluída."
+                    : titulo + ": produto não encontrado.";
+
+                return resultado;
+            } catch(erro){
+                mensagem.textContent = "Erro: " + erro.message;
+                return null;
+            }
+        }
+
+        function lerId(){
+            const id = Number(entradaId.value);
+
+            if(!Number.isInteger(id) || id <= 0){
+                throw new Error("Informe um ID inteiro positivo.");
+            }
+
+            return id;
+        }
+
+        function incluir(){
+            const resultado = executar("Inclusão", () => {
+                const produto = new Produto({
+                    nome: "Caderno universitário",
+                    descricao: "Caderno de 100 folhas",
+                    preco: 25.90,
+                    quantidade: 10
+                });
+
+                return arquivo.incluir(produto);
+            });
+
+            if(resultado && resultado.sucesso){
+                entradaId.value = resultado.id;
+                mensagem.textContent += " ID gerado: " + resultado.id;
+            }
+        }
+
+        function consultar(){
+            executar("Consulta", () => arquivo.buscar(lerId()));
+        }
+
+        function encurtar(){
+            executar("Alteração para nome menor", () => {
+                const encontrado = arquivo.buscar(lerId());
+                if(!encontrado.sucesso) return encontrado;
+
+                encontrado.produto.nome = "Caderno";
+                return arquivo.alterar(encontrado.produto);
+            });
+        }
+
+        function ampliar(){
+            executar("Alteração para descrição maior", () => {
+                const encontrado = arquivo.buscar(lerId());
+                if(!encontrado.sucesso) return encontrado;
+
+                encontrado.produto.descricao +=
+                    " Capa resistente, folhas pautadas e espiral reforçada."
+                        .repeat(4);
+
+                return arquivo.alterar(encontrado.produto);
+            });
+        }
+
+        function excluir(){
+            executar("Exclusão", () => arquivo.excluir(lerId()));
+        }
+
+        function listar(){
+            const resultado = executar(
+                "Listagem", () => arquivo.listar()
+            );
+
+            if(resultado && resultado.sucesso){
+                mensagem.textContent = resultado.produtos.length
+                    ? resultado.produtos.map(produto =>
+                        `ID ${produto.id}: ${produto.nome}`
+                    ).join("\n")
+                    : "Nenhum produto ativo.";
+            }
+        }
+    </script>
+</body>
+</html>
