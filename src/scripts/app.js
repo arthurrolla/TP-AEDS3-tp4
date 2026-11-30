@@ -364,7 +364,7 @@
         el.resultado.append(
             criar("h3", `Produto encontrado: ID ${p.id}`),
             criar("p",
-                `Registro na posição ${r.posicao}. Os dados ocupam ${r.tamanho} bytes ` +
+                `Registro na posição ${r.posicao}. O espaço reservado aos dados é de ${r.tamanho} bytes ` +
                 "(mais 3 bytes de lápide e tamanho). As posições abaixo são absolutas no arquivo."
             )
         );
