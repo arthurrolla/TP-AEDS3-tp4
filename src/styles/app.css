@@ -1,0 +1,449 @@
+/* Estilos da interface. A aparência dos bytes vem de visualizacao.css. */
+
+/* ---------- Base ---------- */
+
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+h1, h2, h3{
+    line-height: 1.25;
+}
+
+button, input, textarea{
+    font: inherit;
+}
+
+:focus-visible{
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+/* ---------- Topo e mensagens ---------- */
+
+.topo{
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px 20px 12px;
+}
+
+.topo h1{
+    margin: 0 0 6px;
+    font-size: 26px;
+}
+
+.topo p{
+    margin: 0;
+    max-width: 900px;
+    color: #475569;
+}
+
+.msg{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    max-width: 1460px;
+    margin: 8px auto 16px;
+    padding: 12px 16px;
+    border: 1px solid;
+    border-left-width: 6px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.msg-info{
+    background: #eff6ff;
+    border-color: #1d4ed8;
+    color: #1e3a8a;
+}
+
+.msg-sucesso{
+    background: #f0fdf4;
+    border-color: #15803d;
+    color: #14532d;
+}
+
+.msg-aviso{
+    background: #fffbeb;
+    border-color: #b45309;
+    color: #78350f;
+}
+
+.msg-erro{
+    background: #fef2f2;
+    border-color: #b91c1c;
+    color: #7f1d1d;
+}
+
+@media (max-width: 1500px){
+    .msg{
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+}
+
+/* ---------- Layout ---------- */
+
+.layout{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+.coluna-controles{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+@media (min-width: 1050px){
+    .layout{
+        grid-template-columns: minmax(400px, 490px) minmax(0, 1fr);
+        align-items: start;
+    }
+
+    /* A visualização acompanha a rolagem e tem rolagem própria */
+    .painel-vis{
+        position: sticky;
+        top: calc(var(--alt-msg, 56px) + 12px);
+        max-height: calc(100vh - var(--alt-msg, 56px) - 24px);
+        overflow: auto;
+    }
+}
+
+/* ---------- Cartões e formulários ---------- */
+
+.cartao, .painel-vis{
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.cartao h2{
+    margin: 0 0 12px;
+    font-size: 19px;
+}
+
+.campo{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+    min-width: 0;
+}
+
+.campo label{
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.campo small{
+    color: #475569;
+    font-size: 12px;
+}
+
+input[type="text"], input[type="search"], textarea{
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+textarea{
+    resize: vertical;
+}
+
+.linha-campos{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.aviso-edicao{
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-left: 4px solid #b45309;
+    background: #fffbeb;
+    color: #78350f;
+}
+
+.acoes{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.form-consulta{
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.form-consulta .campo{
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* ---------- Botões ---------- */
+
+button{
+    padding: 9px 14px;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #e2e8f0;
+}
+
+button.primario{
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+button.primario:hover{
+    background: #1e40af;
+}
+
+button.pequeno{
+    padding: 5px 9px;
+    font-size: 13px;
+}
+
+button.perigo{
+    border-color: #b91c1c;
+    color: #b91c1c;
+}
+
+button.perigo:hover{
+    background: #fee2e2;
+}
+
+button.perigo-sutil{
+    border-color: #b91c1c;
+    background: #ffffff;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+button.perigo-sutil:hover{
+    background: #fee2e2;
+}
+
+.rodape-controles{
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ---------- Resultado da consulta ---------- */
+
+.resultado-consulta{
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed #94a3b8;
+}
+
+.resultado-consulta h3{
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.resultado-consulta p{
+    margin: 0 0 10px;
+    color: #334155;
+    font-size: 14px;
+}
+
+.resultado-consulta .acoes{
+    margin-top: 12px;
+}
+
+/* ---------- Tabelas ---------- */
+
+.tabela-rolagem{
+    overflow-x: auto;
+}
+
+.tabela{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabela th, .tabela td{
+    padding: 8px 6px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabela th{
+    background: #f8fafc;
+    font-size: 13px;
+}
+
+.tabela td.numero, .tabela th.numero{
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tabela .descricao{
+    display: block;
+    max-width: 190px;
+    overflow: hidden;
+    color: #475569;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tabela .vazio{
+    padding: 16px 6px;
+    color: #475569;
+    text-align: center;
+}
+
+.tabela .acoes-linha{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.tabela tr.linha-destaque td{
+    background: #dbeafe;
+}
+
+.tabela tr.linha-destaque td:first-child{
+    box-shadow: inset 4px 0 0 #1d4ed8;
+}
+
+.tabela-campos td{
+    overflow-wrap: anywhere;
+}
+
+.cabecalho-lista{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.contador{
+    margin: 0 0 8px;
+    color: #475569;
+    font-size: 14px;
+}
+
+/* ---------- Ajuda ---------- */
+
+.ajuda summary{
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.ajuda ul{
+    margin: 10px 0 0;
+    padding-left: 20px;
+    font-size: 14px;
+}
+
+.ajuda li{
+    margin: 6px 0;
+}
+
+/* ---------- Painel de visualização ---------- */
+
+.painel-vis{
+    min-width: 0;
+}
+
+.como-ler{
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    border-left: 4px solid #1d4ed8;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 14px;
+}
+
+.painel-vis h2{
+    margin-top: 8px;
+}
+
+/* ---------- Destaque do registro consultado ---------- */
+
+.vis-grupo.vis-destacado{
+    outline: 4px solid #1d4ed8;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px rgba(29, 78, 216, 0.18);
+    animation: pulso-destaque 1.2s ease-out 2;
+}
+
+.selo-destaque{
+    display: inline-block;
+    margin-left: 10px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #1d4ed8;
+    color: #ffffff;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.selo-excluido{
+    background: #b91c1c;
+}
+
+@keyframes pulso-destaque{
+    0%{
+        box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.55);
+    }
+    100%{
+        box-shadow: 0 0 0 14px rgba(29, 78, 216, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .vis-grupo.vis-destacado{
+        animation: none;
+    }
+}
+
+/* ---------- Telas pequenas ---------- */
+
+@media (max-width: 520px){
+    .linha-campos{
+        grid-template-columns: 1fr;
+    }
+
+    .form-consulta{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .layout, .topo{
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}

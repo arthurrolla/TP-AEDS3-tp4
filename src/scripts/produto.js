@@ -2,7 +2,7 @@ const conversoesProduto = globalThis.Conversoes
     || (typeof module !== 'undefined' && module.exports ? require('./conversoes.js') : null);
 
 if (!conversoesProduto) {
-    throw new Error('Carregue src/conversoes.js antes de src/produto.js.');
+    throw new Error('Carregue scripts/conversoes.js antes de scripts/produto.js.');
 }
 
 class Produto {

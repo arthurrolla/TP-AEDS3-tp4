@@ -2,11 +2,11 @@
 const bibliotecaByteStream = typeof ByteStream !== 'undefined'
     ? ByteStream
     : (typeof module !== 'undefined' && module.exports
-        ? require('./conversoes/ByteStream.js')
+        ? require('../conversoes/ByteStream.js')
         : null);
 
 if (!bibliotecaByteStream) {
-    throw new Error('Carregue src/conversoes/ByteStream.js antes de src/conversoes.js.');
+    throw new Error('Carregue conversoes/ByteStream.js antes de scripts/conversoes.js.');
 }
 
 const Conversoes = {

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD de produtos em arquivo de bytes — Visualização</title>
+
+    <link rel="stylesheet" href="styles/visualizacao.css">
+    <link rel="stylesheet" href="styles/app.css">
+</head>
+
+<body>
+    <header class="topo">
+        <h1>CRUD de produtos em arquivo de bytes</h1>
+        <p>
+            Inclua, consulte, altere e exclua produtos e veja, byte a byte,
+            o que acontece no arquivo. Os dados ficam salvos somente como um
+            vetor de bytes no LocalStorage deste navegador.
+        </p>
+    </header>
+
+    <div id="mensagem" class="msg msg-info" role="status" aria-live="polite">
+        Carregando o arquivo…
+    </div>
+
+    <main class="layout">
+        <!-- ================= Coluna de controles ================= -->
+        <div class="coluna-controles">
+
+            <section class="cartao" aria-labelledby="titulo-form">
+                <h2 id="titulo-form">Cadastrar produto</h2>
+
+                <form id="form-produto" novalidate autocomplete="off">
+                    <p id="aviso-edicao" class="aviso-edicao" hidden>
+                        Editando o produto de ID <strong id="id-edicao"></strong>.
+                        Altere os campos desejados e salve.
+                    </p>
+
+                    <div class="campo">
+                        <label for="nome">Nome</label>
+                        <input id="nome" type="text" required>
+                        <small>String UTF-8: 2 bytes de tamanho + texto.</small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="descricao">Descrição</label>
+                        <textarea id="descricao" rows="2"></textarea>
+                        <small>String UTF-8: 2 bytes de tamanho + texto.</small>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="preco">Preço (R$)</label>
+                            <input id="preco" type="text" inputmode="decimal"
+                                   placeholder="25,90" required>
+                            <small>Double: 8 bytes.</small>
+                        </div>
+
+                        <div class="campo">
+                            <label for="quantidade">Quantidade</label>
+                            <input id="quantidade" type="text" inputmode="numeric"
+                                   placeholder="10" required>
+                            <small>Inteiro: 4 bytes.</small>
+                        </div>
+                    </div>
+
+                    <div class="acoes">
+                        <button type="submit" id="btn-salvar" class="primario">Incluir produto</button>
+                        <button type="button" id="btn-limpar" class="secundario">Limpar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="cartao" aria-labelledby="titulo-consulta">
+                <h2 id="titulo-consulta">Consultar por ID</h2>
+
+                <form id="form-consulta" novalidate autocomplete="off" class="form-consulta">
+                    <div class="campo">
+                        <label for="id-busca">ID do produto</label>
+                        <input id="id-busca" type="text" inputmode="numeric" placeholder="1">
+                    </div>
+                    <button type="submit" class="primario">Consultar</button>
+                </form>
+
+                <div id="resultado-consulta" class="resultado-consulta" hidden></div>
+            </section>
+
+            <section class="cartao" aria-labelledby="titulo-lista">
+                <div class="cabecalho-lista">
+                    <h2 id="titulo-lista">Produtos ativos</h2>
+                    <button type="button" id="btn-listar" class="secundario pequeno"
+                            title="Percorre o arquivo registro a registro e mostra as leituras">
+                        Listar (ler o arquivo)
+                    </button>
+                </div>
+
+                <div class="campo">
+                    <label for="filtro">Filtrar a lista por nome ou descrição</label>
+                    <input id="filtro" type="search" placeholder="Ex.: caderno">
+                </div>
+
+                <p id="contador" class="contador"></p>
+
+                <div class="tabela-rolagem">
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Produto</th>
+                                <th scope="col">Preço</th>
+                                <th scope="col">Qtd.</th>
+                                <th scope="col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpo-lista"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <details class="cartao ajuda">
+                <summary>Como o arquivo é organizado</summary>
+                <ul>
+                    <li><strong>Cabeçalho (12 bytes):</strong> último ID (4 bytes) e posição do primeiro espaço livre (8 bytes; −1 indica lista vazia).</li>
+                    <li><strong>Cada registro:</strong> lápide (1 byte: 0 = ativo, 1 = excluído), tamanho (2 bytes) e dados.</li>
+                    <li><strong>Dados do produto:</strong> ID (4), nome (2 + texto), descrição (2 + texto), preço (8) e quantidade (4).</li>
+                    <li><strong>Exclusão:</strong> marca a lápide, zera os dados e encadeia o espaço na lista de livres. Inclusões e alterações podem reaproveitá-lo.</li>
+                    <li><strong>Alteração:</strong> se os novos dados couberem no espaço reservado, o registro é sobrescrito no mesmo lugar; caso contrário, é movido.</li>
+                    <li>Números inteiros são gravados em big-endian.</li>
+                </ul>
+            </details>
+
+            <div class="rodape-controles">
+                <button type="button" id="btn-reiniciar" class="perigo-sutil">Reiniciar arquivo (apagar tudo)</button>
+            </div>
+        </div>
+
+        <!-- ================= Coluna da visualização ================= -->
+        <section id="painel-vis" class="painel-vis" aria-label="Visualização dos bytes do arquivo">
+            <p class="como-ler">
+                Cada quadrado é um byte: a <strong>posição</strong> aparece em cima,
+                o <strong>valor decimal</strong> no centro e o acesso
+                (<strong>L</strong> leitura, <strong>E</strong> escrita) embaixo.
+                O registro da última operação fica destacado. Clique em um byte
+                para ver a qual campo ele pertence.
+            </p>
+            <div id="visualizacao"></div>
+        </section>
+    </main>
+
+    <!-- Dependências carregadas antes das classes que as utilizam -->
+    <script src="conversoes/ByteStream.js"></script>
+    <script src="scripts/conversoes.js"></script>
+    <script src="scripts/produto.js"></script>
+    <script src="scripts/armazenamento.js"></script>
+    <script src="scripts/arquivoProdutos.js"></script>
+    <script src="scripts/visualizacao.js"></script>
+    <script src="scripts/integracaoVisualizacao.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
