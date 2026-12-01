@@ -118,24 +118,24 @@ Todas as afirmações receberam 10 respostas. Os resultados indicam uma percepç
 
 - Há um vídeo de até 5 minutos demonstrando o uso da visualização?
 
-  **.**
+  **SIM.**
 
 - O trabalho foi criado apenas com HTML, CSS e JS?
 
-  **SIM**
+  **SIM.**
 
 - O relatório do trabalho foi entregue no APC?
 
-  **.**
+  **SIM.**
 
 - O trabalho está completo e funcionando sem erros de execução?
 
-  **SIM**
+  **SIM.**
 
 - O trabalho é original e não a cópia de um trabalho de outro grupo?
 
-  **SIM**
+  **SIM.**
 
 ## Vídeo de demonstração
 
-<!-- Adicionar o link do vídeo. -->
+**LINK YOUTUBE:** https://youtu.be/657aN0PQ9pM?is=IbgBiBRkBWNzRSh0
