@@ -95,8 +95,20 @@ Exclusão lógica do registro, com atualização da lápide e inclusão do espa�
 ![Exclusão de produto](imagens/exclusao_registro.png)
 
 ## Avaliação com alunos
+A avaliação recebeu respostas de 10 alunos por meio de um formulário, após um roteiro de uso da aplicação. Foram apresentadas oito afirmações com notas de 1 a 5, sendo 1 “Discordo totalmente” e 5 “Concordo totalmente”, além de um campo opcional para dificuldades e sugestões.
 
-<!-- Incluir roteiro, questionário, resultados e análise da avaliação. -->
+| Aspecto avaliado | Média |
+|---|---:|
+| Compreensão dos campos em bytes | 4,9 |
+| Posições e tamanhos dos campos | 5,0 |
+| Destaques de leitura e escrita | 4,6 |
+| Compreensão do espaço após alteração ou exclusão | 4,6 |
+| Facilidade de encontrar as funções do CRUD | 5,0 |
+| Realização das tarefas sem ajuda | 4,9 |
+| Clareza das mensagens | 4,3 |
+| Localização do registro na visualização | 4,7 |
+
+Todas as afirmações receberam 10 respostas. Os resultados indicam uma percepção favorável dos participantes, principalmente quanto à apresentação das posições e dos tamanhos dos campos e à facilidade de encontrar as operações do CRUD. A clareza das mensagens apresentou a menor média. Os dois comentários recebidos sugeriram melhorar a visibilidade do resultado das operações durante a rolagem, e um deles também propôs permitir recolher campos longos. Essas sugestões apontam melhorias para facilitar a navegação. Por se tratar de uma avaliação com um grupo pequeno, os resultados representam a percepção desses participantes, sem permitir generalizações.
 
 ## Checklist
 
